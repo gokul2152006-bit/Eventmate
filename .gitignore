@@ -2,6 +2,12 @@
 
 # dependencies
 /node_modules
+/frontend/node_modules/
+/frontend/build/
+/frontend/.npm-cache/
+/backend/target/
+/backend/data/
+/logs/
 /.pnp
 .pnp.js
 
@@ -14,6 +20,8 @@
 # misc
 .DS_Store
 .env.local
+.env
+**/.env
 .env.development.local
 .env.test.local
 .env.production.local

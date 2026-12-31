@@ -1,0 +1,56 @@
+@import '@fontsource-variable/inter';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; @apply bg-ink text-white font-sans antialiased; }
+  @media (min-width: 1750px) { html { font-size: 112.5%; } }
+  body { min-width: 0; overflow-wrap: anywhere; }
+  button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+  button, a { @apply transition-colors; }
+  svg { flex: none; }
+  button:disabled { @apply cursor-not-allowed opacity-50; }
+  :focus-visible { outline: 2px solid #ffda48; outline-offset: 3px; }
+  ::selection { @apply bg-sun text-ink; }
+  option { @apply bg-panel text-white; }
+  dialog { @apply text-white; }
+  dialog::backdrop { background: rgb(0 0 0 / .68); backdrop-filter: blur(5px); }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-[92%] max-w-[1820px] sm:w-[91%] xl:w-[90%]; }
+  .page { @apply wrap py-7 sm:py-10 lg:py-12; }
+  .title { @apply text-[1.8rem] font-bold leading-tight tracking-display sm:text-4xl; }
+  .subhead { @apply text-xl font-bold tracking-tight sm:text-2xl; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.13em] text-sun; }
+  .card { @apply min-w-0 rounded-2xl border border-line bg-panel p-5 sm:p-7; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold leading-5 transition duration-200; }
+  .action { @apply btn bg-sun text-ink enabled:hover:bg-yellow-200; }
+  a.action:hover { @apply bg-yellow-200; }
+  .secondary { @apply btn border border-line bg-panel text-white hover:bg-raised; }
+  .circle { @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full hover:bg-white/10; }
+  .glass { @apply circle border border-white/25 bg-black/35 text-white backdrop-blur-md hover:bg-black/70; }
+  .label { @apply flex min-w-0 flex-col gap-2 text-sm font-medium; }
+  .field { @apply min-h-12 w-full min-w-0 rounded-xl border border-line bg-ink px-3.5 py-3 text-base font-normal text-white placeholder:text-zinc-500 focus:border-sun focus:outline-none focus:ring-1 focus:ring-sun; }
+  .meta { @apply flex items-center gap-2 text-sm text-muted; }
+  .link { @apply inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-sun; }
+  .hero {
+    background: linear-gradient(90deg,rgba(12,6,22,.96) 0%,rgba(14,7,26,.74) 27%,rgba(18,6,25,.08) 62%,transparent 100%),
+                linear-gradient(0deg,rgba(5,4,10,.45),transparent 42%);
+  }
+  @media (max-width: 767px) {
+    .hero { background: linear-gradient(0deg,rgba(10,6,18,.99) 0%,rgba(15,7,22,.82) 32%,rgba(12,5,26,.08) 75%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+}
+@media print {
+  html, body, #root, main, .ticket { color-scheme: light; color: #111 !important; background: white !important; }
+  .ticket * { color: #111 !important; background: transparent !important; }
+  .ticket { break-inside: avoid; border: 1px solid #999; }
+  header, footer, button, nav, .no-print { display: none !important; }
+}
